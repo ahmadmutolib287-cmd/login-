@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Login</title>
+<style>
+:root{
+            --bg1: #0f2027;
+            --bg2: #203a43;
+            --bg3: #2c5364;
+            --accent: #00d2ff;
+            --accent2: #3a7bd5;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --text: #eaf6ff;
+            --muted: #9fb8c9;
+            --error: #ff6b6b;
+        }
+*{ box-sizing: border-box; }
+#login{
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+            color: var(--text);
+        }
+#login .badge{
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 18px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 999px;
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            color: var(--accent);
+        }
+#login .card{
+            width: 100%;
+            max-width: 380px;
+            padding: 36px 32px;
+            border-radius: 18px;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+#login .card h1{
+            margin: 0 0 4px;
+            font-size: 22px;
+            text-align: center;
+        }
+#login .card p.subtitle{
+            margin: 0 0 28px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+#login .field{ margin-bottom: 18px; }
+#login .field label{
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+#login .field input{
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.25);
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+#login .field input:focus{
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.15);
+        }
+#login button{
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent));
+            color: #04121a;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+#login button:hover{ opacity: .9; }
+#login .error{
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.4);
+            color: var(--error);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+#login .footer-note{
+            margin-top: 22px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+:root{
+            --bg1: #0f2027;
+            --bg2: #203a43;
+            --bg3: #2c5364;
+            --accent: #00d2ff;
+            --accent2: #3a7bd5;
+            --text: #eaf6ff;
+            --muted: #9fb8c9;
+        }
+*{ box-sizing: border-box; }
+#welcome{
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+            color: var(--text);
+        }
+#welcome .orb{
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .35;
+            pointer-events: none;
+            animation: drift 14s ease-in-out infinite alternate;
+        }
+#welcome .orb.o1{ width: 340px; height: 340px; background: var(--accent);  top: -90px;  left: -80px; }
+#welcome .orb.o2{ width: 300px; height: 300px; background: var(--accent2); bottom: -80px; right: -60px; animation-delay: -6s; }
+#welcome .card{
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 44px 32px 32px;
+            text-align: center;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
+        }
+#welcome .avatar{
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #04121a;
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            box-shadow: 0 10px 30px rgba(0, 210, 255, .35);
+            animation: pop .6s .15s cubic-bezier(.3, 1.6, .5, 1) both;
+        }
+#welcome .avatar::before,#welcome .avatar::after{
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            opacity: 0;
+            animation: ring 2.4s ease-out infinite;
+        }
+#welcome .avatar::after{ animation-delay: 1.2s; }
+#welcome .check{
+            position: absolute;
+            right: -4px;
+            bottom: -4px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #12b886;
+            border: 3px solid #1a3a46;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+#welcome .check svg{ width: 16px; height: 16px; }
+#welcome .check path{
+            fill: none;
+            stroke: #fff;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 24;
+            stroke-dashoffset: 24;
+            animation: draw .5s .7s ease forwards;
+        }
+#welcome .fade{ opacity: 0; animation: up .6s ease forwards; }
+#welcome .d1{ animation-delay: .35s; }
+#welcome .d2{ animation-delay: .5s; }
+#welcome .d3{ animation-delay: .7s; }
+#welcome .d4{ animation-delay: .9s; }
+#welcome .greet{ margin: 0; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+#welcome .name{ margin: 6px 0 10px; font-size: 28px; line-height: 1.25; word-break: break-word; }
+#welcome .msg{ margin: 0 0 26px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+#welcome .chips{ display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+#welcome .chip{
+            padding: 7px 14px;
+            font-size: 12px;
+            border-radius: 999px;
+            background: rgba(0, 210, 255, .1);
+            border: 1px solid rgba(0, 210, 255, .3);
+            color: var(--text);
+        }
+#welcome .chip b{ color: var(--accent); font-weight: 600; }
+#welcome .btn{
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent));
+            color: #04121a;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: transform .15s, opacity .2s;
+        }
+#welcome .btn:hover{ opacity: .92; transform: translateY(-1px); }
+#welcome .progress{
+            height: 4px;
+            margin-top: 22px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .1);
+            overflow: hidden;
+        }
+#welcome .progress span{
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--accent2), var(--accent));
+            animation: fill 5s linear .9s forwards;
+        }
+#welcome .hint{ margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+@keyframes drift {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(40px, 30px) scale(1.12); }
+        }
+@keyframes rise {
+            from { opacity: 0; transform: translateY(24px) scale(.97); }
+            to   { opacity: 1; transform: none; }
+        }
+@keyframes pop  { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes up {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: none; }
+        }
+@keyframes fill { to { width: 100%; } }
+#dash{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#eaf6ff}
+#dash .card{max-width:380px;width:100%;padding:36px 32px;text-align:center;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+#dash strong{color:#00d2ff}
+#dash a{display:inline-block;padding:11px 24px;border-radius:10px;background:linear-gradient(90deg,#3a7bd5,#00d2ff);color:#04121a;font-weight:600;text-decoration:none}
+body{margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section id="login">
+<div class="badge">Simulasi Login</div>
+
+    <div class="card">
+        <h1>Selamat Datang</h1>
+        <p class="subtitle">Silakan login untuk melanjutkan</p>
+
+        <div class="error" id="err" hidden>Username atau password salah.</div>
+
+        <form id="form">
+            <div class="field">
+                <label>Username (Nama)</label>
+                <input type="text" name="username" placeholder="Masukkan nama" required>
+            </div>
+
+            <div class="field">
+                <label>Password (NPM)</label>
+                <input type="password" name="password" placeholder="Masukkan NPM" required>
+            </div>
+
+            <button type="submit">Masuk</button>
+        </form>
+
+        <p class="footer-note">Versi demo (tanpa PHP dan database)</p>
+    </div>
+</section>
+<section id="welcome" hidden>
+<div class="orb o1"></div>
+    <div class="orb o2"></div>
+
+    <main class="card">
+        <div class="avatar" aria-hidden="true">
+            AM
+            <span class="check">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </span>
+        </div>
+
+        <p class="greet fade d1" id="sapaan"></p>
+        <h1 class="name fade d2">Ahmad Mutolib</h1>
+        <p class="msg fade d3">Login berhasil. Senang melihat Anda kembali, kami siapkan halaman Anda sebentar lagi.</p>
+
+        <div class="chips fade d3">
+            <span class="chip"><b>Status</b> Terverifikasi</span>
+            <span class="chip" id="tanggal"><b>Hari ini</b> </span>
+        </div>
+
+        <div class="fade d4">
+            <a class="btn" href="#" id="lanjut">Lanjut ke Dashboard</a>
+            <div class="progress" aria-hidden="true"><span></span></div>
+            <p class="hint">Otomatis lanjut dalam <span id="hitung">5</span> detik</p>
+        </div>
+    </main>
+
+    </section>
+<section id="dash" hidden>
+<div class="card"><h1>✅ Login Berhasil</h1><p>Selamat datang, <strong>Ahmad Mutolib</strong>!</p><a href="#" id="keluar">Logout</a></div>
+</section>
+<script>
+var HASH="0dfac49ddaef6b75aba404fa0ab478f6d8f9726d72bd631a5eeb9d3de4352fec", timer;
+function $(i){return document.getElementById(i)}
+function show(v){clearInterval(timer);["login","welcome","dash"].forEach(function(i){$(i).hidden=i!==v})}
+$("form").onsubmit=async function(e){
+  e.preventDefault();
+  var t=this.username.value.trim().toLowerCase()+":"+this.password.value.trim();
+  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  var x=Array.from(new Uint8Array(b),function(n){return n.toString(16).padStart(2,"0")}).join("");
+  $("err").hidden=x===HASH;
+  if(x!==HASH)return;
+  this.reset();
+  var d=new Date(),h=d.getHours();
+  $("sapaan").textContent=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
+  $("tanggal").innerHTML="<b>Hari ini</b> "+d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  show("welcome");
+  var s=5;$("hitung").textContent=s;
+  timer=setInterval(function(){$("hitung").textContent=--s;if(s<=0)show("dash")},1000);
+};
+$("lanjut").onclick=function(e){e.preventDefault();show("dash")};
+$("keluar").onclick=function(e){e.preventDefault();show("login")};
+</script>
+</body>
+</html>
